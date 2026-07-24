@@ -133,7 +133,7 @@ body{
     position:relative;
 
     width:var(--card-width);
-    height:var(--card-height);
+    min-height:var(--card-height);
 
     overflow:hidden;
 
@@ -175,8 +175,6 @@ body{
    ========================================================== */
 
 .quote-container{
-
-    height:calc(100% - 4px);
 
     display:flex;
     flex-direction:column;
@@ -226,11 +224,18 @@ body{
    Quote
    ========================================================== */
 
+blockquote{
+
+    margin:0;
+    padding:0;
+
+}
+
 .quote{
 
     margin:0;
 
-    color:var(--text);
+    color:#FFFFFF;
 
     font-size:1.45rem;
 
@@ -282,7 +287,7 @@ body{
 
 button{
 
-    margin-top:12px;
+    margin-top:16px;
 
     width:42px;
     height:42px;

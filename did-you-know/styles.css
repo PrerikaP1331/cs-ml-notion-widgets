@@ -1,5 +1,5 @@
 /* ==========================================================
-   Did You Know Widget
+   Did You Know Widget - Notion Edition
    ========================================================== */
 
 :root {
@@ -9,15 +9,15 @@
 
     --radius: 22px;
 
-    --card: #ffffff;
+    --bg: #000000;
+    --card: #111111;
 
-    --text: #1b1b1b;
-    --muted: #6b7280;
-
-    --shadow:
-        0 18px 40px rgba(0,0,0,.08);
+    --text: #FFFFFF;
+    --muted: #9CA3AF;
 
     --accent: #0EA5E9;
+
+    --shadow: 0 18px 40px rgba(0,0,0,.55);
 
 }
 
@@ -27,47 +27,40 @@
 
 *,
 *::before,
-*::after{
-    box-sizing:border-box;
+*::after {
+    box-sizing: border-box;
 }
 
 html,
-body{
-
-    margin:0;
-    padding:0;
-
-    font-family:Inter,sans-serif;
-
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Inter, sans-serif;
 }
 
-body{
-
-    min-height:100vh;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    background:transparent;
-
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg);
 }
 
 /* ==========================================================
    Widget
    ========================================================== */
 
-.widget{
+.widget {
 
-    position:relative;
+    position: relative;
 
-    width:var(--card-width);
+    width: var(--card-width);
 
-    display:flex;
-    flex-direction:column;
-    align-items:center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 
-    padding-top:12px;
+    padding-top: 12px;
 
 }
 
@@ -75,36 +68,36 @@ body{
    Background Stack
    ========================================================== */
 
-.stack{
+.stack {
 
-    position:absolute;
+    position: absolute;
 
-    width:100%;
-    height:100%;
+    width: 100%;
+    height: 100%;
 
-    border-radius:var(--radius);
+    border-radius: var(--radius);
 
-    background:var(--card);
+    background: var(--card);
 
-    box-shadow:var(--shadow);
-
-}
-
-.stack-1{
-
-    top:12px;
-    transform:scale(.97);
-
-    opacity:.28;
+    box-shadow: var(--shadow);
 
 }
 
-.stack-2{
+.stack-1 {
 
-    top:6px;
-    transform:scale(.985);
+    top: 12px;
+    transform: scale(.97);
 
-    opacity:.55;
+    opacity: .18;
+
+}
+
+.stack-2 {
+
+    top: 6px;
+    transform: scale(.985);
+
+    opacity: .35;
 
 }
 
@@ -112,32 +105,32 @@ body{
    Card
    ========================================================== */
 
-.card{
+.card {
 
-    position:relative;
+    position: relative;
 
-    width:100%;
-    min-height:var(--card-min-height);
+    width: 100%;
+    min-height: var(--card-min-height);
 
-    overflow:hidden;
+    overflow: hidden;
 
-    border-radius:var(--radius);
+    border-radius: var(--radius);
 
-    background:var(--card);
+    background: var(--card);
 
-    box-shadow:var(--shadow);
+    box-shadow: var(--shadow);
 
     transition:
         transform .28s ease,
         box-shadow .28s ease;
 
-    z-index:2;
+    z-index: 2;
 
 }
 
-.card:hover{
+.card:hover {
 
-    transform:translateY(-3px);
+    transform: translateY(-3px);
 
 }
 
@@ -145,12 +138,12 @@ body{
    Accent
    ========================================================== */
 
-.accent{
+.accent {
 
-    width:100%;
-    height:5px;
+    width: 100%;
+    height: 5px;
 
-    background:var(--accent);
+    background: var(--accent);
 
 }
 
@@ -158,31 +151,34 @@ body{
    Content
    ========================================================== */
 
-.fact-container{
+.fact-container {
 
-    overflow:visible;
+    overflow: visible;
 
-    display:flex;
-    flex-direction:column;
+    display: flex;
+    flex-direction: column;
 
-    justify-content:center;
-    align-items:center;
+    justify-content: center;
+    align-items: center;
 
-    text-align:center;
+    text-align: center;
 
-    padding:42px;
+    padding: 36px 42px 32px;
 
 }
 
-.title{
+.title {
 
-    margin:0 0 28px;
+    margin: 0 0 20px;
 
-    font-size:1.3rem;
+    font-size: 1.1rem;
 
-    font-weight:700;
+    font-weight: 700;
 
-    color:var(--text);
+    color: var(--muted);
+
+    letter-spacing: .06em;
+    text-transform: uppercase;
 
     transition:
         opacity .25s ease,
@@ -190,19 +186,19 @@ body{
 
 }
 
-.fact{
+.fact {
 
-    margin:0;
+    margin: 0;
 
-    max-width:90%;
+    max-width: 90%;
 
-    color:var(--text);
+    color: var(--text);
 
-    font-size:1.3rem;
+    font-size: 1.2rem;
 
-    line-height:1.8;
+    line-height: 1.75;
 
-    font-weight:500;
+    font-weight: 500;
 
     transition:
         opacity .25s ease,
@@ -210,17 +206,45 @@ body{
 
 }
 
-.source{
+.source {
 
-    margin-top:34px;
+    margin-top: 24px;
 
-    color:var(--muted);
+    color: var(--muted);
 
-    font-size:.92rem;
+    font-size: .88rem;
 
     transition:
         opacity .25s ease,
         transform .25s ease;
+
+}
+
+/* ==========================================================
+   Read More
+   ========================================================== */
+
+.read-more {
+
+    display: none;
+
+    margin-top: 10px;
+
+    color: var(--accent);
+
+    text-decoration: none;
+
+    font-size: .88rem;
+
+    font-weight: 600;
+
+    transition: opacity .2s ease;
+
+}
+
+.read-more:hover {
+
+    opacity: .75;
 
 }
 
@@ -228,45 +252,43 @@ body{
    Button
    ========================================================== */
 
-button{
+button {
 
-    margin-top:24px;
+    margin-top: 20px;
 
-    width:54px;
-    height:54px;
+    width: 42px;
+    height: 42px;
 
-    border:none;
-    border-radius:50%;
+    border: none;
+    border-radius: 50%;
 
-    cursor:pointer;
+    cursor: pointer;
 
-    background:var(--card);
+    background: #1A1A1A;
 
-    color:var(--text);
+    color: #FFFFFF;
 
-    font-size:1.25rem;
+    font-size: 1.1rem;
 
-    box-shadow:
-        0 8px 24px rgba(0,0,0,.10);
+    box-shadow: 0 5px 14px rgba(0,0,0,.35);
 
     transition:
         transform .2s ease,
-        box-shadow .2s ease;
+        background .2s ease;
 
 }
 
-button:hover{
+button:hover {
 
-    transform:translateY(-2px) rotate(30deg);
+    background: #222;
 
-    box-shadow:
-        0 12px 30px rgba(0,0,0,.15);
+    transform: rotate(90deg) scale(1.08);
 
 }
 
-button:active{
+button:active {
 
-    transform:scale(.95);
+    transform: scale(.95);
 
 }
 
@@ -274,68 +296,19 @@ button:active{
    Responsive
    ========================================================== */
 
-@media(max-width:600px){
+@media(max-width: 600px) {
 
-    :root{
+    :root {
 
-        --card-width:94vw;
-        --card-min-height:380px;
-
-    }
-
-    .fact{
-
-        font-size:1.15rem;
+        --card-width: 94vw;
+        --card-min-height: 340px;
 
     }
 
-}
+    .fact {
 
-/* ==========================================================
-   Dark Mode
-   ========================================================== */
-
-@media(prefers-color-scheme:dark){
-
-    :root{
-
-        --card:#1b1d23;
-
-        --text:#f4f4f4;
-
-        --muted:#9ca3af;
-
-        --shadow:
-            0 18px 45px rgba(0,0,0,.45);
+        font-size: 1.05rem;
 
     }
-
-}
-
-/* ==========================================
-   Read More Link
-========================================== */
-
-.read-more{
-
-    display:none;
-
-    margin-top:14px;
-
-    color:var(--accent);
-
-    text-decoration:none;
-
-    font-size:.9rem;
-
-    font-weight:600;
-
-    transition:.2s ease;
-
-}
-
-.read-more:hover{
-
-    opacity:.75;
 
 }
