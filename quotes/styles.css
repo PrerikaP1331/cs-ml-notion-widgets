@@ -1,27 +1,26 @@
 /* ==========================================================
-   Quote Widget
+   Quote Widget - Notion Edition
    ========================================================== */
 
-:root {
+:root{
 
-    --card-width: 540px;
-    --card-height: 360px;
+    --card-width:420px;
+    --card-height:240px;
 
-    --radius: 22px;
+    --radius:18px;
 
-    --background: #f7f8fa;
-    --card: #ffffff;
+    --bg:#000000;
+    --card:#111111;
 
-    --text: #1b1b1b;
-    --muted: #6b7280;
+    --text:#FFFFFF;
+    --muted:#9CA3AF;
+
+    --accent:#0EA5E9;
 
     --shadow:
-        0 18px 40px rgba(0,0,0,.08);
-
-    --accent: #6D5EF8;
+        0 10px 28px rgba(0,0,0,.45);
 
 }
-
 
 /* ==========================================================
    Reset
@@ -30,7 +29,9 @@
 *,
 *::before,
 *::after{
+
     box-sizing:border-box;
+
 }
 
 html,
@@ -39,21 +40,31 @@ body{
     margin:0;
     padding:0;
 
+    width:100%;
+    height:100%;
+
     font-family:Inter,sans-serif;
 
 }
 
+/* ==========================================================
+   Body (Optimized for Notion)
+   ========================================================== */
+
 body{
 
-    min-height:100vh;
+    width:100vw;
+    height:100vh;
 
     display:flex;
     justify-content:center;
     align-items:center;
 
-    background:transparent;
-}
+    background:#000;
 
+    overflow:hidden;
+
+}
 
 /* ==========================================================
    Widget
@@ -61,16 +72,18 @@ body{
 
 .widget{
 
-    position:relative;
-
-    width:var(--card-width);
+    width:100%;
+    height:100%;
 
     display:flex;
     flex-direction:column;
+
+    justify-content:center;
     align-items:center;
 
-}
+    position:relative;
 
+}
 
 /* ==========================================================
    Background Stack
@@ -80,70 +93,69 @@ body{
 
     position:absolute;
 
+    width:var(--card-width);
+    height:var(--card-height);
+
     border-radius:var(--radius);
 
     background:var(--card);
 
     box-shadow:var(--shadow);
 
-    width:100%;
-    height:var(--card-height);
-
 }
 
 .stack-1{
 
-    top:12px;
-    transform:scale(.97);
-    opacity:.28;
-    z-index:0;
+    top:calc(50% - 112px);
+
+    transform:scale(.985);
+
+    opacity:.18;
 
 }
 
 .stack-2{
 
-    top:6px;
-    transform:scale(.985);
-    opacity:.55;
-    z-index:1;
+    top:calc(50% - 116px);
+
+    transform:scale(.992);
+
+    opacity:.35;
 
 }
 
-
 /* ==========================================================
-   Main Card
+   Card
    ========================================================== */
 
 .card{
 
     position:relative;
 
-    width:100%;
+    width:var(--card-width);
     height:var(--card-height);
+
+    overflow:hidden;
 
     background:var(--card);
 
     border-radius:var(--radius);
 
-    overflow:hidden;
-
     box-shadow:var(--shadow);
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
 
     z-index:2;
 
-    transition:
-        transform .28s ease,
-        box-shadow .28s ease;
-
 }
-
 
 .card:hover{
 
-    transform:translateY(-3px);
+    transform:translateY(-2px);
 
 }
-
 
 /* ==========================================================
    Accent Bar
@@ -151,35 +163,32 @@ body{
 
 .accent{
 
-    height:5px;
     width:100%;
+    height:4px;
 
     background:var(--accent);
 
 }
 
-
 /* ==========================================================
-   Quote Area
+   Quote Content
    ========================================================== */
 
 .quote-container{
 
-    height:100%;
+    height:calc(100% - 4px);
 
     display:flex;
     flex-direction:column;
 
     justify-content:center;
-
     align-items:center;
-
-    padding:52px 48px 36px;
 
     text-align:center;
 
-}
+    padding:22px 30px;
 
+}
 
 /* ==========================================================
    Decorative Quotes
@@ -189,60 +198,51 @@ body{
 
     position:absolute;
 
-    color:rgba(0,0,0,.05);
+    font-size:4rem;
 
-    font-size:7rem;
+    color:rgba(255,255,255,.05);
 
-    line-height:1;
+    font-weight:700;
 
     user-select:none;
 
-    pointer-events:none;
+}
+
+.quote-mark.left{
+
+    top:18px;
+    left:22px;
 
 }
 
-.quote-mark{
+.quote-mark.right{
 
-    top:36px;
-    left:34px;
-
-}
-
-.quote-mark.end{
-
-    right:34px;
-    bottom:100px;
-
-    left:auto;
-    top:auto;
+    bottom:18px;
+    right:22px;
 
 }
-
 
 /* ==========================================================
    Quote
    ========================================================== */
 
-blockquote{
+.quote{
 
     margin:0;
 
     color:var(--text);
 
-    font-size:1.65rem;
+    font-size:1.45rem;
 
-    line-height:1.7;
+    line-height:1.6;
 
     font-weight:500;
 
-    max-width:90%;
+    max-width:95%;
 
-    transition:
-        opacity .25s ease,
-        transform .25s ease;
+    transition:.25s ease;
 
 }
-
 
 /* ==========================================================
    Author
@@ -250,20 +250,15 @@ blockquote{
 
 .author{
 
-    margin-top:42px;
-    margin-bottom:6px;
-
-    font-size:1.08rem;
-    font-weight:600;
+    margin-top:22px;
 
     color:var(--text);
 
-    transition:
-        opacity .25s ease,
-        transform .25s ease;
+    font-size:1.15rem;
+
+    font-weight:700;
 
 }
-
 
 /* ==========================================================
    Source
@@ -271,20 +266,15 @@ blockquote{
 
 .source{
 
-    margin:0;
+    margin-top:6px;
 
     color:var(--muted);
 
-    font-size:.9rem;
+    font-size:.85rem;
 
-    letter-spacing:.02em;
-
-    transition:
-        opacity .25s ease,
-        transform .25s ease;
+    letter-spacing:.04em;
 
 }
-
 
 /* ==========================================================
    Refresh Button
@@ -292,94 +282,74 @@ blockquote{
 
 button{
 
-    margin-top:26px;
+    margin-top:12px;
 
-    width:54px;
-    height:54px;
+    width:42px;
+    height:42px;
 
     border:none;
-    outline:none;
 
     border-radius:50%;
 
     cursor:pointer;
 
-    background:var(--card);
+    background:#1A1A1A;
 
-    color:var(--text);
+    color:#FFFFFF;
 
-    font-size:1.25rem;
+    font-size:1rem;
 
     box-shadow:
-        0 8px 24px rgba(0,0,0,.10);
+        0 5px 14px rgba(0,0,0,.35);
 
     transition:
         transform .2s ease,
-        box-shadow .2s ease;
+        background .2s ease;
 
 }
 
-
 button:hover{
 
-    transform:translateY(-2px) rotate(30deg);
+    background:#222;
 
-    box-shadow:
-        0 12px 28px rgba(0,0,0,.16);
+    transform:rotate(90deg) scale(1.08);
 
 }
 
 button:active{
 
-    transform:scale(.94);
+    transform:scale(.95);
 
 }
 
-
 /* ==========================================================
-   Responsive
+   Mobile
    ========================================================== */
 
-@media(max-width:600px){
+@media(max-width:500px){
 
     :root{
 
-        --card-width:94vw;
-        --card-height:380px;
+        --card-width:92vw;
+        --card-height:220px;
 
     }
 
-    blockquote{
+    .quote{
 
-        font-size:1.35rem;
-
-    }
-
-}
-
-
-/* ==========================================================
-   Dark Mode
-   ========================================================== */
-
-@media(prefers-color-scheme:dark){
-
-    :root{
-
-        --background:#0f1115;
-        --card:#1b1d23;
-
-        --text:#f4f4f4;
-        --muted:#9ca3af;
-
-        --shadow:
-            0 18px 45px rgba(0,0,0,.45);
+        font-size:1.2rem;
 
     }
 
-    .quote-mark{
+    .author{
 
-        color:rgba(255,255,255,.05);
+        font-size:1rem;
+
+    }
+
+    .source{
+
+        font-size:.8rem;
 
     }
 
